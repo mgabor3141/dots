@@ -31,6 +31,11 @@ wallpaper_placement = "floating"
 session_placement = "floating"
 launcher_position = "center"      # v4 appLauncher.position
 clipboard_position = "center"
+control_center_position = "top_right"  # set from the Settings UI
+
+[shell.screen_corners]
+enabled = true                    # set from the Settings UI
+size = 8
 
 [shell.launcher]
 layout = "full"
@@ -98,6 +103,12 @@ interval_seconds = 300            # v4 wallpaper.randomIntervalSec
 order = "random"                  # v4 wallpaper.wallpaperChangeMode
 recursive = true
 
+[wallpaper.monitors.DP-2]
+path = "/home/mg/.cache/bing-wallpaper/20260930-Bearded Reedling in Norfolk.jpg"
+
+[wallpaper.monitors.DP-3]
+path = "/home/mg/.cache/bing-wallpaper/20260930-Bearded Reedling in Norfolk.jpg"
+
 [theme]
 mode = "dark"                     # v4 colorSchemes.darkMode + schedulingMode = "off"
 source = "wallpaper"              # v4 colorSchemes.useWallpaperColors
@@ -107,6 +118,7 @@ pure_black_dark = false
 
 [backdrop]
 enabled = false                   # v4 general.enableBlurBehind = false
+blur_intensity = 1.0              # set from the Settings UI
 
 [notification]
 enable_daemon = true              # v4 notifications.enabled
@@ -211,7 +223,27 @@ capsule = true                    # v4 bar.showCapsule
 capsule_opacity = 0.75            # v4 bar.capsuleOpacity
 start = ["launcher", "workspaces"]
 center = []
-end = ["tray", "notifications", "brightness", "cpu", "ram", "clock", "control-center"]
+end = ["tray", "notifications", "cpu", "ram", "clock", "control-center"]
+compositor_blur = false           # set from the Settings UI
+
+[widget.cpu]
+show_value = false                # set from the Settings UI
+
+[widget.ram]
+show_value = false                # set from the Settings UI
+
+[widget.launcher]
+glyph = "rocket"                  # v4 bar Launcher icon
+
+[widget.tray]
+detached_panel = true             # set from the Settings UI
+drawer = true
+drawer_columns = 5
+
+[widget.workspaces]
+focused_output_only = true        # set from the Settings UI
+hide_when_empty = true
+label_source = "name"             # v4 bar Workspace labelMode
 
 [widget.clock]
 format = "{:%a, %b %d – %H:%M}"   # v4 bar Clock formatHorizontal
@@ -223,28 +255,51 @@ enabled = false                   # v4 dock.enabled
 
 [desktop_widgets]
 enabled = true                    # v4 desktopWidgets.enabled
-widget_order = ["clock_dp2", "weather_dp2"]
+# Layout edited in the widget editor: clock removed, weather moved to DP-3,
+# media player widget added on DP-3.
+widget_order = ["weather_dp2", "desktop-widget-0000000000000003"]
 
 [desktop_widgets.grid]
 visible = true
-
-[desktop_widgets.widget.clock_dp2]
-type = "clock"
-output = "DP-2"
-cx = 1856.0
-cy = 64.0
-rotation = 0.0
-
-[desktop_widgets.widget.clock_dp2.settings]
-format = "{:%H:%M\n%d %B %Y}"     # v4 format "HH:mm\nd MMMM yyyy"
-background_opacity = 0.0
+cell_size = 16
+major_interval = 4
 
 [desktop_widgets.widget.weather_dp2]
 type = "weather"
-output = "DP-2"
-cx = 1760.0
-cy = 1024.0
+output = "DP-3"
+cx = 1924.0
+cy = 1086.0
+box_width = 0.0
+box_height = 0.0
+placement_width = 2048.0
+placement_height = 1152.0
 rotation = 0.0
 
 [desktop_widgets.widget.weather_dp2.settings]
 background_opacity = 0.0
+
+[desktop_widgets.widget.desktop-widget-0000000000000003]
+type = "media_player"
+output = "DP-3"
+cx = 1861.0
+cy = 122.0
+box_width = 0.0
+box_height = 0.0
+placement_width = 2048.0
+placement_height = 1152.0
+rotation = 0.0
+
+[desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+album_art_background = false
+album_art_blur = 24
+audio_visualizer = false
+background = true
+background_color = "surface"
+background_opacity = 0.35
+background_padding = 10
+background_radius = 12
+color = "on_surface"
+font_family = ""
+hide_when_no_media = true
+layout = "horizontal"
+shadow = true
