@@ -221,10 +221,17 @@ auto_hide_delay_ms = 500          # v4 bar.autoHideDelay
 reserve_space = true              # v4 bar.enableExclusionZoneInset
 capsule = true                    # v4 bar.showCapsule
 capsule_opacity = 0.75            # v4 bar.capsuleOpacity
-start = ["launcher", "workspaces"]
+start = ["launcher", "workspaces", "taskbar"]
 center = []
 end = ["tray", "notifications", "cpu", "ram", "clock", "control-center"]
 compositor_blur = false           # set from the Settings UI
+
+[widget.taskbar]
+# v5 equivalent of v4's workspaces.showApplications: running apps grouped per
+# workspace. workspace_group_content: icons | count | dots.
+workspace_group_content = "icons"
+workspace_group_capsule = true
+show_active_indicator = true
 
 [widget.cpu]
 show_value = false                # set from the Settings UI
