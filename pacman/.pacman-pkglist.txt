@@ -10,6 +10,7 @@ bitwarden
 blueman
 bluez-hid2hci
 bluez-utils
+brightnessctl
 btop
 btrfs-assistant
 bun
@@ -98,7 +99,6 @@ nfs-utils
 niri-git
 nix
 noctalia
-noctalia-shell
 noto-color-emoji-fontconfig
 ntp
 nvidia-container-toolkit
