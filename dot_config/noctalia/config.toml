@@ -211,7 +211,7 @@ capsule = true                    # v4 bar.showCapsule
 capsule_opacity = 0.75            # v4 bar.capsuleOpacity
 start = ["launcher", "workspaces"]
 center = []
-end = ["tray", "notifications", "brightness", "system-monitor", "clock", "control-center"]
+end = ["tray", "notifications", "brightness", "cpu", "ram", "clock", "control-center"]
 
 [widget.clock]
 format = "{:%a, %b %d – %H:%M}"   # v4 bar Clock formatHorizontal
@@ -223,6 +223,7 @@ enabled = false                   # v4 dock.enabled
 
 [desktop_widgets]
 enabled = true                    # v4 desktopWidgets.enabled
+widget_order = ["clock_dp2", "weather_dp2"]
 
 [desktop_widgets.grid]
 visible = true
