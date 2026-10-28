@@ -5,7 +5,9 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/qs -c noctalia-shell
+# Noctalia 5.x is a standalone binary; the old `qs -c noctalia-shell` invocation
+# belonged to the Quickshell-based 4.x shell and no longer exists.
+ExecStart=/usr/bin/noctalia
 Restart=always
 RestartSec=2
 

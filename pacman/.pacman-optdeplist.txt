@@ -4,12 +4,13 @@ cliphist
 ddcutil
 debuginfod
 docker-buildx
+evince
 ffmpegthumbs
 filelight
 flite
 glib2-devel
 glusterfs
-graphviz
+gst-plugin-gtk
 inotify-tools
 intel-media-driver
 jdk-openjdk

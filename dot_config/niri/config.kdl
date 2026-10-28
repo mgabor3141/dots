@@ -104,10 +104,10 @@ workspace "T" {
 
 binds {
     // ─── Applications ───
-    Mod+B                              hotkey-overlay-title="Open Launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
-    Mod+SPACE                          hotkey-overlay-title="Open Launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
-    Mod+Period                         hotkey-overlay-title="Emoji Picker" { spawn-sh "qs -c noctalia-shell ipc call launcher emoji"; }
-    Ctrl+Shift+Alt+V                   hotkey-overlay-title="Clipboard History" { spawn-sh "qs -c noctalia-shell ipc call launcher clipboard"; }
+    Mod+B                              hotkey-overlay-title="Open Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+SPACE                          hotkey-overlay-title="Open Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+Period                         hotkey-overlay-title="Emoji Picker" { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
+    Ctrl+Shift+Alt+V                   hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle launcher /clipboard"; }
 
     // ─── Audio Controls ───
     // Example volume keys mappings for PipeWire & WirePlumber.
@@ -130,8 +130,8 @@ binds {
     F14                                allow-when-locked=true { spawn-sh "handy --toggle-transcription"; }
 
     // ─── Brightness Controls ───
-    XF86MonBrightnessUp                 allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness increase"; }
-    XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness decrease"; }
+    XF86MonBrightnessUp                 allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
     // ─── Window Movement and Focus ───
     Mod+X                              repeat=false { close-window; }
@@ -243,7 +243,7 @@ binds {
     CTRL+SHIFT+5                       hotkey-overlay-title="Toggle Screen Recording (with audio)" { spawn-sh "~/.config/wm-scripts/screenrec.sh --audio"; }
 
     // ─── Lock / Sleep ───
-    Mod+L                              { spawn-sh "command qs -c noctalia-shell ipc call lockScreen lock"; }
+    Mod+L                              { spawn-sh "noctalia msg session lock"; }
     Mod+O                              { power-off-monitors; }
 
     // ─── Emergency Escape Key ───

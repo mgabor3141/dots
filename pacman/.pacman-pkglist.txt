@@ -97,6 +97,7 @@ netctl
 nfs-utils
 niri-git
 nix
+noctalia
 noctalia-shell
 noto-color-emoji-fontconfig
 ntp
