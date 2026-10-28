@@ -1,0 +1,249 @@
+# Noctalia 5.x configuration
+# Migrated from the v4 ~/.config/noctalia/settings.json.
+# Keys that no longer exist in v5 were dropped; see the migration notes.
+
+[accessibility]
+ui_scale = 1.0
+
+[shell]
+corner_radius_scale = 1.0
+font_family = "Sans Serif"
+telemetry_enabled = true          # v4 general.telemetryEnabled was on; flip to false to opt out
+polkit_agent = false
+clipboard_enabled = true
+clipboard_history_max_entries = 100
+clipboard_auto_paste = "auto"     # v4 appLauncher.autoPasteClipboard = true
+avatar_path = "~/.face"           # v4 general.avatarImage
+show_location = true
+
+[shell.animation]
+enabled = false                   # v4 general.animationDisabled = true
+speed = 1.25                      # v4 general.animationSpeed
+
+[shell.panel]
+transparency_mode = "solid"
+borders = true
+shadow = false                    # v4 general.enableShadows = false
+launcher_placement = "floating"   # v4 ui.panelsAttachedToBar = false
+clipboard_placement = "floating"
+control_center_placement = "floating"
+wallpaper_placement = "floating"
+session_placement = "floating"
+launcher_position = "center"      # v4 appLauncher.position
+clipboard_position = "center"
+
+[shell.launcher]
+layout = "full"
+width = 760
+search_position = "top"
+default_view = "recent"
+categories = false                # v4 appLauncher.showCategories
+compact = true                    # v4 appLauncher.density = "compact"
+show_icons = true
+show_settings_button = true
+show_session_button = true
+ignore_mouse = false
+track_usage = true
+sort_by_usage = true              # v4 appLauncher.sortByMostUsed
+pinned = [
+  "steam",
+  "spotify-launcher",
+  "dev.zed.Zed",
+  "org.gnome.Nautilus",
+  "discord",
+  "kitty",
+  "parsecd",
+  "zen",
+  "com.sindresorhus.Caprine",
+  "chromium",
+]
+
+[shell.launcher.providers.calculator]
+prefix = "calc"
+global = true
+
+[shell.launcher.providers.emoji]
+prefix = "emo"
+
+[shell.launcher.providers.session]
+prefix = "session"
+global = true                     # v4 appLauncher.enableSessionSearch
+
+[shell.launcher.providers.wallpaper]
+prefix = "wall"
+
+[shell.launcher.providers.windows]
+prefix = "win"
+global = true                     # v4 appLauncher.enableWindowsSearch
+
+[shell.mpris]
+blacklist = []
+
+[shell.screenshot]
+skip_annotate_on_copy_save = false
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"                # v4 wallpaper.fillMode
+fill_color = "#000000"            # v4 wallpaper.fillColor
+transition = ["fade"]             # v4 wallpaper.transitionType
+transition_duration = 5000        # v4 wallpaper.transitionDuration
+edge_smoothness = 0.05            # v4 wallpaper.transitionEdgeSmoothness
+transition_on_startup = false     # v4 wallpaper.skipStartupTransition
+directory = "/home/mg/Pictures/Wallpapers"
+
+[wallpaper.automation]
+enabled = false                   # v4 wallpaper.automationEnabled
+interval_seconds = 300            # v4 wallpaper.randomIntervalSec
+order = "random"                  # v4 wallpaper.wallpaperChangeMode
+recursive = true
+
+[theme]
+mode = "dark"                     # v4 colorSchemes.darkMode + schedulingMode = "off"
+source = "wallpaper"              # v4 colorSchemes.useWallpaperColors
+builtin = "Noctalia"              # v4 colorSchemes.predefinedScheme
+wallpaper_scheme = "m3-tonal-spot" # v4 colorSchemes.generationMethod
+pure_black_dark = false
+
+[backdrop]
+enabled = false                   # v4 general.enableBlurBehind = false
+
+[notification]
+enable_daemon = true              # v4 notifications.enabled
+show_app_name = true
+show_actions = true
+keep_dismissed_in_history = true   # v4 notifications.clearDismissed = true
+layer = "overlay"                 # v4 notifications.overlayLayer
+background_opacity = 0.8         # v4 notifications.backgroundOpacity
+border = true
+offset_x = 20
+offset_y = 8
+
+[osd]
+position = "top_center"
+position_vertical = "top_center"
+orientation = "horizontal"
+hide_delay_ms = 2000              # v4 osd.autoHideMs
+background_opacity = 0.8          # v4 osd.backgroundOpacity
+border = true
+offset_x = 20
+offset_y = 8
+
+[lockscreen]
+enabled = true
+blur_intensity = 0.0              # v4 general.lockScreenBlur
+tint_intensity = 0.0              # v4 general.lockScreenTint
+grace_period_seconds = 0
+
+[audio]
+enable_overdrive = false          # v4 audio.volumeOverdrive
+enable_sounds = true
+enable_volume_sounds = false      # v4 audio.volumeFeedback = false
+enable_notification_sounds = false # v4 notifications.sounds.enabled = false
+sound_volume = 0.5
+sound_theme = "freedesktop"
+
+[bluetooth]
+connect_when_enabled = true       # v4 network.bluetoothAutoConnect
+connection_notifications = true
+
+[brightness]
+enable_ddcutil = true             # v4 brightness.enableDdcSupport
+minimum_brightness = 0.0
+
+[nightlight]
+enabled = true                    # v4 nightLight.enabled
+force = false
+temperature_day = 6500            # v4 nightLight.dayTemp
+temperature_night = 4000          # v4 nightLight.nightTemp
+
+[location]
+auto_locate = false
+address = "Budapest"              # v4 location.name
+custom_schedule = true            # v4 nightLight.autoSchedule
+sunrise = "06:30"                 # v4 nightLight.manualSunrise
+sunset = "18:30"                  # v4 nightLight.manualSunset
+
+[calendar]
+enabled = true
+
+[control_center.calendar]
+show_week_numbers = true          # v4 location.showWeekNumberInCalendar
+
+[weather]
+enabled = true
+
+[control_center.media]
+show_visualizer = false           # v4 audio.visualizerType = "none"
+
+[idle.behavior.lock]
+enabled = false                   # v4 idle.enabled = false
+
+[idle.behavior.screen-off]
+enabled = false
+
+[keybinds]
+validate = ["return", "kp_enter", "space"]
+cancel = ["escape"]
+left = ["left"]
+right = ["right"]
+up = ["up"]
+down = ["down"]
+tab_next = ["tab"]
+tab_previous = ["shift+iso_left_tab"]
+delete = ["del"]
+
+[bar.main]
+position = "top"                  # v4 bar.position
+thickness = 34
+background_opacity = 0.0          # v4 bar.backgroundOpacity
+radius = 12                       # v4 bar.frameRadius
+margin_ends = 14                  # v4 bar.marginHorizontal
+margin_edge = 0                   # v4 bar.marginVertical
+padding = 2                       # v4 bar.contentPadding
+widget_spacing = 6                # v4 bar.widgetSpacing
+font_scale = 1.0                  # v4 bar.fontScale
+shadow = false                    # v4 general.enableShadows = false
+auto_hide = false                 # v4 bar.displayMode = "always_visible"
+auto_hide_delay_ms = 500          # v4 bar.autoHideDelay
+reserve_space = true              # v4 bar.enableExclusionZoneInset
+capsule = true                    # v4 bar.showCapsule
+capsule_opacity = 0.75            # v4 bar.capsuleOpacity
+start = ["launcher", "workspaces"]
+center = []
+end = ["tray", "notifications", "brightness", "system-monitor", "clock", "control-center"]
+
+[widget.clock]
+format = "{:%a, %b %d – %H:%M}"   # v4 bar Clock formatHorizontal
+vertical_format = "{:%H\n%M}"     # v4 general.clockFormat
+tooltip_format = "{:%H:%M %a, %b %d}"
+
+[dock]
+enabled = false                   # v4 dock.enabled
+
+[desktop_widgets]
+enabled = true                    # v4 desktopWidgets.enabled
+
+[desktop_widgets.grid]
+visible = true
+
+[desktop_widgets.widget.clock_dp2]
+type = "clock"
+output = "DP-2"
+cx = 1856.0
+cy = 64.0
+rotation = 0.0
+
+[desktop_widgets.widget.clock_dp2.settings]
+format = "{:%H:%M\n%d %B %Y}"     # v4 format "HH:mm\nd MMMM yyyy"
+background_opacity = 0.0
+
+[desktop_widgets.widget.weather_dp2]
+type = "weather"
+output = "DP-2"
+cx = 1760.0
+cy = 1024.0
+rotation = 0.0
+
+[desktop_widgets.widget.weather_dp2.settings]
+background_opacity = 0.0
