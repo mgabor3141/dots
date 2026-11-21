@@ -5,6 +5,11 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Input
 
 input {
+    mouse {
+        accel-profile "flat"
+        accel-speed -0.25
+    }
+
     keyboard {
         xkb {
             // layout "us"
