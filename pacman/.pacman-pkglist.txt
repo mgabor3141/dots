@@ -93,7 +93,6 @@ mold
 mpv
 musl
 namcap
-nano-syntax-highlighting
 netctl
 nfs-utils
 niri-git

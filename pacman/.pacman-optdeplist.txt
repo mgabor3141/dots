@@ -10,6 +10,7 @@ flite
 glib2-devel
 glusterfs
 gst-plugin-gtk
+imagemagick
 inotify-tools
 intel-media-driver
 jdk-openjdk
