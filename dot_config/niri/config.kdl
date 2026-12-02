@@ -123,6 +123,10 @@ binds {
     XF86AudioPrev                      allow-when-locked=true { spawn-sh "playerctl previous"; }
 
     F13                                allow-when-locked=true { spawn-sh "pactl set-source-mute mic toggle"; }
+    // Go60: the keyboard owns the mic mute state and sends an explicit command
+    // (F23 to mute, F24 to unmute) so its top row can show whether it is muted.
+    F23                                allow-when-locked=true { spawn-sh "pactl set-source-mute mic 1"; }
+    F24                                allow-when-locked=true { spawn-sh "pactl set-source-mute mic 0"; }
     F14                                allow-when-locked=true { spawn-sh "handy --toggle-transcription"; }
 
     // ─── Brightness Controls ───

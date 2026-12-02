@@ -53,7 +53,7 @@ F13-F24 are used as an internal signaling bus between firmware, kanata, and appl
 
 | Key | Usage |
 |-----|-------|
-| F13 | Global mic mute (physical on Razer, chord elsewhere). Kanata remaps to Hyper+M on macOS. |
+| F13 | Global mic mute on the Razer (physical key). Kanata remaps it to Hyper+M on macOS. The Go60 no longer sends F13. |
 | F14-F16 | Razer macro column keys. Currently unassigned (passthrough). |
 | F17 | Razer macro column key → Fn layer toggle. |
 
@@ -65,7 +65,8 @@ F13-F24 are used as an internal signaling bus between firmware, kanata, and appl
 | F19 | Kanata substitute for Alt+Right on macOS (frees Alt+Right for word navigation). |
 | F20 | Workspace back-and-forth. Kanata `@wm` tap output → Aerospace (macOS) / niri (Linux). |
 | F21 | Unassigned. (Previously used for sleep; Go60 now sends Hyper+Y directly.) |
-| F22-F23 | Unassigned. |
+| F22 | Unassigned. |
+| F23 | Go60 mic mute: the keyboard owns the latch and sends F23 to mute, F24 to unmute. |
 | F24 | Razer physical key (right of RAlt) → Fn layer toggle. |
 
 All F13-F24 keysyms are defined in `dot_config/xkb/symbols/mysymbols` for Linux compatibility.
