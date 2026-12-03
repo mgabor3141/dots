@@ -103,10 +103,10 @@ interval_seconds = 300            # v4 wallpaper.randomIntervalSec
 order = "random"                  # v4 wallpaper.wallpaperChangeMode
 recursive = true
 
-[wallpaper.monitors.DP-2]
-path = "/home/mg/.cache/bing-wallpaper/20260930-Bearded Reedling in Norfolk.jpg"
-
-[wallpaper.monitors.DP-3]
+# Both outputs show the same image. [wallpaper.default] is the fallback for any
+# monitor without a [wallpaper.monitors.<connector>] entry, so this needs no
+# update when a display moves to a different connector.
+[wallpaper.default]
 path = "/home/mg/.cache/bing-wallpaper/20260930-Bearded Reedling in Norfolk.jpg"
 
 [theme]
@@ -255,8 +255,9 @@ enabled = false                   # v4 dock.enabled
 
 [desktop_widgets]
 enabled = true                    # v4 desktopWidgets.enabled
-# Layout edited in the widget editor: clock removed, weather moved to DP-3,
-# media player widget added on DP-3.
+# Layout edited in the widget editor: clock removed, weather moved to the Dell,
+# media player widget added on the Dell. Widgets match the monitor by model
+# token (S2721D), not by connector name.
 widget_order = ["weather_dp2", "desktop-widget-0000000000000003"]
 
 [desktop_widgets.grid]
@@ -266,7 +267,7 @@ major_interval = 4
 
 [desktop_widgets.widget.weather_dp2]
 type = "weather"
-output = "DP-3"
+output = "S2721D"
 cx = 1924.0
 cy = 1086.0
 box_width = 0.0
@@ -280,7 +281,7 @@ background_opacity = 0.0
 
 [desktop_widgets.widget.desktop-widget-0000000000000003]
 type = "media_player"
-output = "DP-3"
+output = "S2721D"
 cx = 1861.0
 cy = 122.0
 box_width = 0.0
