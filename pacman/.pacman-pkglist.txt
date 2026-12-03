@@ -24,7 +24,6 @@ cachyos-mirrorlist
 cachyos-nord-gtk-theme-git
 cachyos-packageinstaller
 cachyos-plymouth-bootanimation
-cachyos-rate-mirrors
 cachyos-settings
 cachyos-snapper-support
 cachyos-v3-mirrorlist

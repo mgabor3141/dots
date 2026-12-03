@@ -18,7 +18,6 @@ kde-cli-tools
 kdegraphics-thumbnailers
 kdenetwork-filesharing
 kdf
-kimageformats
 kio-admin
 kompare
 konsole
