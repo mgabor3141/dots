@@ -232,5 +232,10 @@ container
 # Unmanaged
 **/.DS_Store
 
+# Zen rewrites these generated files on every browser update. Tracking them
+# shows a diff per version, and chezmoi apply would restore stale state.
+.zen/*/search.json.mozlz4
+.zen/*/zen-keyboard-shortcuts.json
+
 # Contains personal email, lives on this machine only
 .config/.jira
