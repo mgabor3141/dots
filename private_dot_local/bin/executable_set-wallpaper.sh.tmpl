@@ -10,15 +10,24 @@ GRADIENT_ANGLE="${4}"
 GRADIENT_FROM="${5}"
 GRADIENT_TO="${6}"
 
+# Write a file with a temp file + rename, so a config watcher (niri, waybar,
+# kitty) never reads a half-written file.
+write_atomic() {
+  local target="$1" tmp
+  tmp="$(mktemp "${target}.XXXXXX")"
+  cat > "$tmp"
+  mv -f "$tmp" "$target"
+}
+
 # Set kitty colors
-cat > "$CACHE_DIR/colors-kitty.conf" <<EOF
+write_atomic "$CACHE_DIR/colors-kitty.conf" <<EOF
 color79 ${GRADIENT_FROM}
 color80 ${GRADIENT_TO}
 EOF
 pkill kitty --signal SIGUSR1 || true
 
 # Set zen colors
-cat > "$CACHE_DIR/userChrome.css" <<EOF
+write_atomic "$CACHE_DIR/userChrome.css" <<EOF
 html#main-window {
     --zen-primary-color: ${GRADIENT_FROM} !important;
     --zen-main-browser-background:

@@ -47,8 +47,11 @@ next_wallpaper=0
 
 update_once() {
   # 1) Fetch JSON
+  # The first request of a day runs the color analysis (a minute or two on a
+  # self-hosted model), so the deadline has to outlast it. Tune with
+  # BING_WALLPAPER_MAX_TIME.
   json="$(curl -sSL \
-    --connect-timeout 5 --max-time 15 \
+    --connect-timeout 10 --max-time "${BING_WALLPAPER_MAX_TIME:-240}" \
     --retry 5 \
     --retry-delay 120 \
     --retry-all-errors \
@@ -86,15 +89,20 @@ update_once() {
     curl --retry 3 --retry-delay 2 -o "$tmp" "$uhd_url"
     mv "$tmp" "$outfile"
 
-    # Clean old files
-    find -- "$CACHE_DIR" -type f -mtime +2 -delete
+    # Clean old wallpapers only: colors.css, colors-niri.kdl and the other
+    # generated config files live in the same directory, and niri watches
+    # colors-niri.kdl (include), so deleting it breaks the config load.
+    find -- "$CACHE_DIR" -maxdepth 1 -type f \( -name '*.jpg' -o -name '*.partial' \) -mtime +2 -delete
   fi
 
   # === Pretty caption overlay (IMv7) ============================================
   # Config: scale & fonts (change to taste or export in env)
   CAPTION_SCALE="${BING_WALLPAPER_CAPTION_SCALE:-1.0}"   # 0.7 small … 1.0 default … 1.3 big
-  CAPTION_FONT_MAIN="${BING_WALLPAPER_FONT_MAIN:-Inter-Light}"
-  CAPTION_FONT_BOLD="${BING_WALLPAPER_FONT_BOLD:-Inter-Medium}"
+  # The Inter fonts are not installed on this machine (magick cannot resolve them),
+  # so the caption uses Adwaita Sans, which ships with the desktop. Override with
+  # BING_WALLPAPER_FONT_MAIN / BING_WALLPAPER_FONT_BOLD.
+  CAPTION_FONT_MAIN="${BING_WALLPAPER_FONT_MAIN:-Adwaita-Sans}"
+  CAPTION_FONT_BOLD="${BING_WALLPAPER_FONT_BOLD:-Adwaita-Sans-Bold}"
 
   annotated="${outfile%.*}-annotated.jpg"
 
@@ -236,7 +244,10 @@ wait_for_internet() {
   local delay="${INTERNET_CHECK_INTERVAL:-5}"
   until curl -fs --connect-timeout 5 --max-time 10 "$url" >/dev/null 2>&1; do
     echo "No internet, retrying in ${delay}s..." >&2
-    sleep "$delay"
+    # 9>&- keeps the lock fd out of the child: an orphaned sleep would otherwise
+    # hold the flock after the loop is killed, and a restart would say "Another
+    # instance is running".
+    sleep "$delay" 9>&-
   done
 }
 
@@ -254,7 +265,7 @@ main() {
       fi
     fi
 
-    sleep "$TICK_SECONDS"
+    sleep "$TICK_SECONDS" 9>&-
   done
 }
 
