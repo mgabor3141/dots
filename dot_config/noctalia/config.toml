@@ -104,10 +104,12 @@ order = "random"                  # v4 wallpaper.wallpaperChangeMode
 recursive = true
 
 # Both outputs show the same image. [wallpaper.default] is the fallback for any
-# monitor without a [wallpaper.monitors.<connector>] entry, so this needs no
-# update when a display moves to a different connector.
+# monitor without a [wallpaper.monitors.<connector>] entry. It must point at a
+# file that does not disappear: bing-wallpaper.sh deletes cache images older
+# than two days and writes today's pick to settings.toml, which wins over this
+# file. A dangling path here silently falls back to the bundled wallpaper.
 [wallpaper.default]
-path = "/home/mg/.cache/bing-wallpaper/20260930-Bearded Reedling in Norfolk.jpg"
+path = "/home/mg/Pictures/Wallpapers/20260105-Herd on high alert-annotated.jpg"
 
 [theme]
 mode = "dark"                     # v4 colorSchemes.darkMode + schedulingMode = "off"
@@ -116,9 +118,15 @@ builtin = "Noctalia"              # v4 colorSchemes.predefinedScheme
 wallpaper_scheme = "m3-tonal-spot" # v4 colorSchemes.generationMethod
 pure_black_dark = false
 
+# Overview backdrop: a blurred, tinted copy of the wallpaper drawn as its own
+# layer surface. In v5 this is not v4's general.enableBlurBehind (that is blur
+# behind shell surfaces, see [bar.main].compositor_blur and niri layer rules).
+# niri only shows this surface in the overview once a layer rule places the
+# "noctalia-backdrop" namespace in the backdrop; see ~/.config/niri/config.kdl.
+# The Settings UI writes backdrop.enabled to settings.toml, which overrides this.
 [backdrop]
-enabled = false                   # v4 general.enableBlurBehind = false
-blur_intensity = 1.0              # set from the Settings UI
+enabled = true
+blur_intensity = 1.0              # 0.0 = no blur, 1.0 = maximum
 
 [notification]
 enable_daemon = true              # v4 notifications.enabled

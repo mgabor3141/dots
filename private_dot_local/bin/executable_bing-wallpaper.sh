@@ -89,7 +89,7 @@ update_once() {
     curl --retry 3 --retry-delay 2 -o "$tmp" "$uhd_url"
     mv "$tmp" "$outfile"
 
-    # Clean old wallpapers only: colors.css, colors-niri.kdl and the other
+    # Clean old wallpapers only: colors-niri.kdl and the other
     # generated config files live in the same directory, and niri watches
     # colors-niri.kdl (include), so deleting it breaks the config load.
     find -- "$CACHE_DIR" -maxdepth 1 -type f \( -name '*.jpg' -o -name '*.partial' \) -mtime +2 -delete
@@ -200,19 +200,6 @@ update_once() {
 
   # ============================================================================ #
 
-  # Create blurred image for niri overview backdrop
-  blurred="${outfile%.*}-blurred.jpg"
-
-  # Create blurred image if it doesn't exist
-  if [[ ! -f "$blurred" ]]; then
-    magick "$outfile" \
-      -blur 0x8 \
-      \( -size "$(magick identify -format '%wx%h' "$outfile")" radial-gradient:none-black \
-         -evaluate multiply 0.5 \) \
-      -compose multiply -composite \
-      "$blurred"
-  fi
-
   printf "Setting wallpaper:\n\t%s\n\t%s\n\t%s\n\t%s\n" \
     "${title:-$name}" \
     "${description:-[No description]}" \
@@ -223,7 +210,7 @@ update_once() {
   local wallpaper="$annotated"
   [[ -f "$wallpaper" ]] || wallpaper="$outfile"
 
-  "$SCRIPT_DIR/set-wallpaper.sh" "$CACHE_DIR" "$wallpaper" "$blurred" "$gradient_angle" "$gradient_from" "$gradient_to"
+  "$SCRIPT_DIR/set-wallpaper.sh" "$CACHE_DIR" "$wallpaper" "$gradient_angle" "$gradient_from" "$gradient_to"
 
   next_wallpaper=$((
       $("${DATE_CMD[@]}" "${fullstartdate:0:8} ${fullstartdate:8:2}:${fullstartdate:10:2}" +%s)

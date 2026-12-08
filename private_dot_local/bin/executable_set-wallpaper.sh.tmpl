@@ -5,10 +5,9 @@ set -Eeuo pipefail
 # Script arguments
 CACHE_DIR="${1}"
 IMAGE="${2}"
-IMAGE_BLURRED="${3}"
-GRADIENT_ANGLE="${4}"
-GRADIENT_FROM="${5}"
-GRADIENT_TO="${6}"
+GRADIENT_ANGLE="${3}"
+GRADIENT_FROM="${4}"
+GRADIENT_TO="${5}"
 
 # Write a file with a temp file + rename, so a config watcher (niri, waybar,
 # kitty) never reads a half-written file.

@@ -1,9 +1,4 @@
-# Dependencies: qs, noctalia
-
-# Set waybar colors
-write_atomic "$CACHE_DIR/colors.css" <<EOF
-@define-color highlight $GRADIENT_FROM;
-EOF
+# Dependencies: niri (niri msg), noctalia (noctalia msg)
 
 # Set niri colors — validate to prevent unparseable config from crashing niri
 hex6='^#[0-9a-fA-F]{6}$'
@@ -25,15 +20,14 @@ layout {
 }
 EOF
 
-
 # noctalia 5 renamed the CLI: `qs -c noctalia-shell ipc call wallpaper set` is
 # `noctalia msg wallpaper-set <connector> <path>` (note the argument order).
+# The Quickshell-based v4 shell is gone, so there is no `qs` fallback any more.
+if ! command -v noctalia >/dev/null 2>&1; then
+  echo "No noctalia CLI on PATH; cannot set the wallpaper" >&2
+  exit 1
+fi
+
 niri msg -j outputs | jq -r 'keys[]' | while read -r MONITOR; do
-  if command -v noctalia >/dev/null 2>&1; then
-    noctalia msg wallpaper-set "$MONITOR" "$IMAGE" || echo "noctalia wallpaper-set failed for $MONITOR" >&2
-  elif command -v qs >/dev/null 2>&1; then
-    qs -c noctalia-shell ipc call wallpaper set "$IMAGE" "$MONITOR"
-  else
-    echo "No noctalia CLI (noctalia/qs) found; cannot set the wallpaper" >&2
-  fi
+  noctalia msg wallpaper-set "$MONITOR" "$IMAGE" || echo "noctalia wallpaper-set failed for $MONITOR" >&2
 done

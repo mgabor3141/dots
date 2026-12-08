@@ -396,9 +396,11 @@ binds {
         clip-to-geometry true
     }
 
-    // Set the overview wallpaper on the backdrop
+    // Put Noctalia's blurred, tinted copy of the wallpaper into niri's overview
+    // backdrop. niri regex-matches this against the layer-surface namespace; the
+    // surface is "noctalia-backdrop" (verify with `niri msg layers`).
     layer-rule {
-        match namespace="^noctalia-overview"
+        match namespace="^noctalia-backdrop$"
         place-within-backdrop true
     }
 
