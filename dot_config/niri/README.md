@@ -25,6 +25,16 @@ Empty workspaces are skipped during `Mod+E`/`Mod+D` focus navigation (`skip-empt
 | `Mod+R` | Focus MRU numbered workspace (`last-numbered-ws.sh switch`) |
 | `Mod+A/Q/W/T` | Focus static workspace (native) |
 | `Mod+Shift+A/Q/W/T` | Move column to static workspace (native) |
+| `Ctrl+Shift+Alt+V` | Clipboard history (Noctalia `panel-toggle clipboard`) |
+
+## Noctalia panels
+
+Binds that open Noctalia UI use `noctalia msg panel-toggle <id>`; there is no launcher
+prefix for every panel. Valid ids (5.6.0): `clipboard`, `control-center`, `launcher`,
+`polkit`, `session`, `setup-wizard`, `test`, `tray-drawer`, `wallpaper`. The launcher
+only resolves `/clipboard` if `[shell.launcher.providers.clipboard]` exists in the
+Noctalia config, so the clipboard bind must target the panel directly: the old
+`panel-toggle launcher /clipboard` opened an empty launcher with "No results found".
 
 ## Event Daemon
 

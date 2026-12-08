@@ -112,7 +112,7 @@ binds {
     Mod+B                              hotkey-overlay-title="Open Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+SPACE                          hotkey-overlay-title="Open Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+Period                         hotkey-overlay-title="Emoji Picker" { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
-    Ctrl+Shift+Alt+V                   hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle launcher /clipboard"; }
+    Ctrl+Shift+Alt+V                   hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
     // ─── Audio Controls ───
     // Example volume keys mappings for PipeWire & WirePlumber.
