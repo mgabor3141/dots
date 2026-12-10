@@ -48,7 +48,7 @@ class MuteIndicator(Gtk.Application):
 
         # Layer shell setup
         Gtk4LayerShell.init_for_window(window)
-        Gtk4LayerShell.set_layer(window, Gtk4LayerShell.Layer.OVERLAY)
+        Gtk4LayerShell.set_layer(window, Gtk4LayerShell.Layer.TOP)
         Gtk4LayerShell.set_anchor(window, Gtk4LayerShell.Edge.TOP, True)
         Gtk4LayerShell.set_exclusive_zone(window, -1)
         Gtk4LayerShell.set_namespace(window, "mute-indicator")

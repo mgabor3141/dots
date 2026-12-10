@@ -44,7 +44,9 @@ Scarlett mic → [mic loopback] → apps (default source)
 Scarlett mic → handy (direct, bypasses mute)
 ```
 
-**Mute hotkey** (F13 / XF86AudioMicMute) mutes the `mic` loopback. Apps connected to `mic` get silence.
+**Mute hotkey** (XF86AudioMicMute, or F23/F24 from the Go60) mutes the `mic` loopback. Apps connected to
+`mic` get silence. The Razer F13 used to toggle it too; that niri bind is gone, so on Linux the mute key is
+the Go60 mic chord (macOS still maps F13 to Hyper+M in hammerspoon).
 
 **Handy bypass**: The `mute-events-handler` watches for handy's capture stream and rewires it directly to the raw Scarlett via `pw-link`. WirePlumber's policy engine can't resolve raw hardware as a stream target (find-defined-target consistently fails to match SiLinkable nodes), so we bypass it at the PipeWire graph level.
 
