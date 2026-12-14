@@ -5,7 +5,7 @@ set -Eeuo pipefail
 SCARLETT_MIC="alsa_input.usb-Focusrite_Scarlett_8i6_USB_F8D9XVT150B68B-00.multichannel-input"
 
 # Rewire handy's capture stream directly to the Scarlett mic, bypassing the
-# mic loopback and easyeffects chain so dictation works even when muted.
+# mic loopback so dictation works even when the loopback is muted.
 # WirePlumber's policy engine can't resolve raw hardware as a stream target,
 # so we manipulate the PipeWire graph directly with pw-link.
 route_handy() {
