@@ -1,0 +1,7 @@
+[Unit]
+Description=Restore PipeWire default sink/source (system-audio / mic)
+After=pipewire-pulse.service niri.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/audio-default-guard.sh

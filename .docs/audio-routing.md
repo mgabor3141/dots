@@ -112,6 +112,19 @@ pw-link -l
 
 # Reset default sink
 pactl set-default-sink system-audio
+# ...and check it stuck: the persisted default in
+# ~/.local/state/wireplumber/default-nodes overrides 51-audio-routing.conf, so a
+# drifted default survives reboots. audio-default-guard.service (niri.service.wants)
+# reasserts system-audio/mic at every session start.
+pactl get-default-sink
+
+# Silent system-audio track in a gpu-screen-recorder clip: the sink is IDLE and
+# nothing plays into it (check "pactl list short sinks" and "pactl list short
+# sink-inputs"), which means apps went to the hardware card instead.
+
+# An app pinned to the hardware sink by stream-restore carries a "target" entry in
+# ~/.local/state/wireplumber/stream-properties. Move it while it is playing
+# (pactl move-sink-input <index> system-audio); WirePlumber then drops the pin.
 
 # If Discord isn't on comms, play audio and move it manually:
 pactl list sink-inputs short | grep -i chromium
