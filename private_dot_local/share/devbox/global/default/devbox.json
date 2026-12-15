@@ -24,7 +24,6 @@
     "pkg-config@latest",
     "python3@latest",
     "nodejs@latest",
-    "bun@latest",
     "zig@latest",
     "nano@latest"
   ]

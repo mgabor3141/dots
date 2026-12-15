@@ -24,7 +24,7 @@ fi
 # .profile, source it so the gmuxd we start (and everything it spawns)
 # inherits the full user env (PATH with devbox/nix profile bins, $SHELL,
 # EDITOR, etc.).
-export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 if [ -f "$HOME/.profile" ]; then
     set +u
     . "$HOME/.profile"
