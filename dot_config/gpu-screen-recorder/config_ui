@@ -311,7 +311,7 @@
   "video_editor": {
     "device": "auto",
     "gpu": "",
-    "only_play_sections": false,
+    "only_play_sections": true,
     "precise_cutting": true,
     "recorded_videos_tab": "all",
     "save_directory": "\/home\/mg\/Videos",
