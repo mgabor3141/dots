@@ -203,7 +203,7 @@
       "key": 0,
       "modifiers": 0
     },
-    "time": 60,
+    "time": 180,
     "turn_on_replay_automatically_mode": "turn_on_at_system_startup"
   },
   "screenshot": {
@@ -311,7 +311,7 @@
   "video_editor": {
     "device": "auto",
     "gpu": "",
-    "only_play_sections": true,
+    "only_play_sections": false,
     "precise_cutting": true,
     "recorded_videos_tab": "all",
     "save_directory": "\/home\/mg\/Videos",
