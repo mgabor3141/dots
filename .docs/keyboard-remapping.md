@@ -92,7 +92,6 @@ All follow the same pattern with platform-aware chezmoi templates:
 
 - **macOS symbolic hotkeys** (`com.apple.symbolichotkeys.plist`): Disables nearly all default macOS shortcuts to prevent conflicts with Kanata/Hammerspoon/Aerospace.
 - **Aerospace** (macOS) / **Niri** (Linux): Tiling WMs with mirrored workspace keybindings (`Ctrl+{A,W,R,T,1-5}` on macOS, `Super+{...}` on Linux).
-- **Vesktop patch** (Linux): IPC pipe for Discord mute/deafen hotkeys on Wayland where global hotkeys don't work.
 
 ## Signal Chain
 

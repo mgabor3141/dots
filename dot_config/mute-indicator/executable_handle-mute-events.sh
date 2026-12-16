@@ -3,6 +3,7 @@ trap 'echo "❌ Error on line $LINENO: $BASH_COMMAND" >&2' ERR
 set -Eeuo pipefail
 
 SCARLETT_MIC="alsa_input.usb-Focusrite_Scarlett_8i6_USB_F8D9XVT150B68B-00.multichannel-input"
+MUTE_DIR=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 # Rewire handy's capture stream directly to the Scarlett mic, bypassing the
 # mic loopback so dictation works even when the loopback is muted.
@@ -36,23 +37,35 @@ route_handy() {
     done
 }
 
+# Mirror the current global mic mute into Discord's own tray Mute toggle.
+# Safe when Discord isn't running or has no tray: the script is a no-op then.
+discord_mute_sync() {
+    python3 "$MUTE_DIR/discord-mute-sync.py" || true
+}
+
+# Apply at startup (covers Discord starting already-muted and handler restarts),
+# and reconcile periodically to catch Discord launching later or rebuilding its
+# tray menu. Event-driven sync below handles immediate changes.
+discord_mute_sync
+(
+    while true; do
+        sleep 3
+        discord_mute_sync
+    done
+) &
+
 # Read pactl subscribe output line by line
 while IFS= read -r line; do
     case "$line" in
         *"Event 'change' on source #"*)
-            discord_id=$(niri msg --json windows 2>/dev/null | jq -r '.[] | select(.app_id == "vesktop") | .id' 2>/dev/null) || true
-
             if pactl get-source-mute mic 2>/dev/null | grep -q "Mute: yes"; then
                 # Muted
                 systemctl --user kill --signal SIGUSR1 mute-indicator.service || true
-                niri msg action set-window-urgent --id "$discord_id" || true
-                echo "VCD_SELF_MUTE" >> $XDG_RUNTIME_DIR/vesktop-ipc || true
             else
                 # Unmuted
                 systemctl --user kill --signal SIGUSR2 mute-indicator.service || true
-                niri msg action unset-window-urgent --id "$discord_id" || true
-                echo "VCD_SELF_UNMUTE" >> $XDG_RUNTIME_DIR/vesktop-ipc || true
             fi
+            discord_mute_sync
             ;;
         *"on source-output #"*)
             # Rewire handy to raw Scarlett whenever its capture stream appears

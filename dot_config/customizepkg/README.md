@@ -8,6 +8,6 @@ Don't forget that you need to clean the build folder after uninstalling the pack
 Example:
 
 ```sh
-paru -R vesktop-git && paru -Sc
-paru -S vesktop-git
+paru -R abduco-git && paru -Sc
+paru -S abduco-git
 ```

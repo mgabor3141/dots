@@ -374,7 +374,6 @@ binds {
         match app-id="org.gnome.Nautilus"
         match app-id="xdg-desktop-portal-gtk"
         match app-id="discord"
-        match app-id="vesktop"
         match app-id="qt-sudo"
         match app-id="polkit-gnome-authentication-agent-1"
 
@@ -490,7 +489,6 @@ binds {
     }
 
     window-rule {
-        match app-id="vesktop"
         match app-id="discord"
         open-on-workspace "T"
         open-focused true

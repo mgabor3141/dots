@@ -50,6 +50,12 @@ the Go60 mic chord (macOS still maps F13 to Hyper+M in hammerspoon).
 
 **Handy bypass**: The `mute-events-handler` watches for handy's capture stream and rewires it directly to the raw Scarlett via `pw-link`. WirePlumber's policy engine can't resolve raw hardware as a stream target (find-defined-target consistently fails to match SiLinkable nodes), so we bypass it at the PipeWire graph level.
 
+**Discord tray sync**: Discord has its own tray "Mute" toggle, visible only through its
+StatusNotifierItem dbusmenu. `handle-mute-events.sh` invokes `discord-mute-sync.py` when
+the global `mic` mute changes, at startup, and from a 3 s reconciliation loop. It reads
+the Discord "Mute" item's toggle-state and clicks it only when it disagrees with `mic`
+mute; Discord's Deafen flag is never touched.
+
 ## Scarlett hardware mixer
 
 Configured via `alsa-scarlett-gui` or `amixer -c USB`. The internal mixer combines Linux PCM + MacBook analogue input:
