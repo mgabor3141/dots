@@ -52,8 +52,8 @@ if test -x /opt/homebrew/bin/brew
 end
 
 # PATH: --move ensures order even if entries already exist.
-# Result: .local/bin, .bun/bin, brew, nix, then system.
-fish_add_path --move ~/.local/bin ~/.bun/bin /opt/homebrew/bin /opt/homebrew/sbin /run/current-system/sw/bin /nix/var/nix/profiles/default/bin
+# Result: .local/bin, brew, nix, then system.
+fish_add_path --move ~/.local/bin /opt/homebrew/bin /opt/homebrew/sbin /run/current-system/sw/bin /nix/var/nix/profiles/default/bin
 
 ## Functions
 # Functions needed for !! and !$ https://github.com/oh-my-fish/plugin-bang-bang
