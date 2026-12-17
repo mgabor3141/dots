@@ -30,7 +30,6 @@ MENU_IFACE = "com.canonical.dbusmenu"
 TIMEOUT_MS = 2000
 ITEM_RE = re.compile(r"^org\.freedesktop\.StatusNotifierItem-(\d+)-\d*/")
 MUTE_LABELS = ("Mute", "Unmute")
-POLL_SYNC_ALL_SNI = False
 
 
 def mic_muted():
