@@ -2,8 +2,10 @@
 # Runs xremap as a regular user (no sudo needed, user is in 'input' group).
 #
 # Keyboard-independent: xremap grabs ALL keyboards (no --device filter) and
-# emits one virtual keyboard. Remapping is app-scoped (see config.yml), so
-# normal typing in every other app is untouched. This avoids the fragile
+# emits one virtual keyboard. Normal typing rules are app-scoped (see
+# config.yml); the only global keymap entries are the Go60 F23/F24 launch
+# commands (mic mute/unmute), which match regardless of held modifiers. This
+# avoids the fragile
 # device-name/event-number matching that broke on every Bluetooth reconnect
 # (MoErgo/Go60 renames, renumbering) and on the kanata service dying.
 #
@@ -22,7 +24,7 @@ PartOf=graphical-session.target
 [Service]
 Type=simple
 ExecStartPre=/bin/sleep 1
-ExecStart=/home/mg/.cargo/bin/xremap --watch /home/mg/.config/xremap/config.yml
+ExecStart=/home/mg/.cargo/bin/xremap --allow-launch true --watch /home/mg/.config/xremap/config.yml
 Restart=on-failure
 RestartSec=2
 Nice=-5

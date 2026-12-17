@@ -1,9 +1,10 @@
 # xremap config
 #
 # Keyboard-independent: the service grabs ALL keyboards (no --device filter).
-# Every rule here is app-scoped (application.only: [...]), so typing in any
-# other app is passed through untouched. This is why a global, unscoped
-# remap must NEVER be added without a matching `application` filter.
+# Normal typing rules are app-scoped (application.only: [...]), so typing in
+# any other app is passed through untouched. The one global exception is the
+# Go60 top-row mic keys F23/F24, which launch idempotent mute/unmute commands
+# and match even with Ctrl/Shift/Alt/Super held; they never fire elsewhere.
 #
 # Steam/Proton games can be remapped per-app, but you must:
 #   Steam → Library → right-click game → Properties → Controller
@@ -64,4 +65,18 @@ modmap:
       B: V
       Z: B
 
-keymap: []
+# Global Go60 mute keys. F23/F24 arrive from the Go60 top row; their firmware
+# state is independent of held modifiers. xremap's keymap matches inexact by
+# default, so these launch entries fire even with Shift/Ctrl/Alt/Super held,
+# and a matched launch suppresses the original key (no double mute toggle).
+# The commands are idempotent, so hardware repeats are harmless.
+# Requires --allow-launch true in xremap.service. Scope is limited to F23/F24,
+# which no ordinary application uses.
+keymap:
+  - name: Go60 global mic mute (modifier-independent)
+    remap:
+      F23:
+        launch: ["/usr/bin/pactl", "set-source-mute", "mic", "1"]
+      F24:
+        launch: ["/usr/bin/pactl", "set-source-mute", "mic", "0"]
+

@@ -36,6 +36,12 @@ xremap (`dot_config/xremap/`) sits after Kanata in the input chain, reading
 from Kanata's virtual uinput device. It applies per-application key remapping
 on Niri Wayland by querying the compositor's toplevel management protocol.
 
+It also owns the Go60 mute keys globally: `keymap` maps F23/F24 to `launch`
+actions (`pactl set-source-mute mic 1/0`). xremap's inexact modifier matching
+gives a modifier-independent mute and suppresses the original F23/F24, so the
+Niri bare-key bindings remain only a fallback if xremap is down. The service
+runs with `--allow-launch true` for this.
+
 Installed via `cargo install xremap --features niri`. Runs as a systemd user
 service that auto-restarts on config changes (`--watch=config`).
 
