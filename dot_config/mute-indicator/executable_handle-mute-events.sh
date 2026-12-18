@@ -37,22 +37,18 @@ route_handy() {
     done
 }
 
-# Mirror the current global mic mute into Discord's own tray Mute toggle.
+# Push the current global mic mute into Discord's own tray Mute toggle.
+# Only called from the mic-mute event branch below (keyboard hotkeys).
+# Unsolicited Discord tray changes are left untouched.
 # Safe when Discord isn't running or has no tray: the script is a no-op then.
 discord_mute_sync() {
     python3 "$MUTE_DIR/discord-mute-sync.py" || true
 }
 
-# Apply at startup (covers Discord starting already-muted and handler restarts),
-# and reconcile periodically to catch Discord launching later or rebuilding its
-# tray menu. Event-driven sync below handles immediate changes.
-discord_mute_sync
-(
-    while true; do
-        sleep 3
-        discord_mute_sync
-    done
-) &
+# Deliberately NO startup sync and NO periodic reconciliation. Syncing only
+# happens on real mic-mute events (the Go60 mute/unmute hotkeys change the mic
+# source mute). This lets you desync intentionally by clicking Discord's own
+# Mute toggle; it stays that way until the next mute-key press.
 
 # Read pactl subscribe output line by line
 while IFS= read -r line; do
