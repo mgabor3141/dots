@@ -46,22 +46,35 @@ discord_mute_sync() {
 }
 
 # Deliberately NO startup sync and NO periodic reconciliation. Syncing only
-# happens on real mic-mute events (the Go60 mute/unmute hotkeys change the mic
-# source mute). This lets you desync intentionally by clicking Discord's own
-# Mute toggle; it stays that way until the next mute-key press.
+# happens when the mic source mute actually changes (the Go60 mute/unmute
+# hotkeys change it). Unrelated source changes do not resync Discord, and
+# clicking Discord's own Mute toggle intentionally desyncs until the next
+# mute-key press.
+mic_muted_now() {
+    if pactl get-source-mute mic 2>/dev/null | grep -q "Mute: yes"; then
+        echo yes
+    else
+        echo no
+    fi
+}
+last_mic_mute=$(mic_muted_now || echo no)
 
 # Read pactl subscribe output line by line
 while IFS= read -r line; do
     case "$line" in
         *"Event 'change' on source #"*)
-            if pactl get-source-mute mic 2>/dev/null | grep -q "Mute: yes"; then
+            mic_state=$(mic_muted_now || echo no)
+            if [ "$mic_state" = yes ]; then
                 # Muted
                 systemctl --user kill --signal SIGUSR1 mute-indicator.service || true
             else
                 # Unmuted
                 systemctl --user kill --signal SIGUSR2 mute-indicator.service || true
             fi
-            discord_mute_sync
+            if [ "$mic_state" != "$last_mic_mute" ]; then
+                discord_mute_sync
+                last_mic_mute=$mic_state
+            fi
             ;;
         *"on source-output #"*)
             # Rewire handy to raw Scarlett whenever its capture stream appears

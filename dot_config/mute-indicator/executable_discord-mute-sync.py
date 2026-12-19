@@ -8,10 +8,11 @@ only through its StatusNotifierItem tray menu: the dbusmenu item labelled
 Clicking that item (dbusmenu Event "clicked") is exactly Discord's Ctrl+Shift+M
 self-mute toggle.
 
-Invoked by handle-mute-events.sh on every mic mute change (keyboard mute/unmute
-events). There is no polling or startup sync, so clicking Discord's own tray
-Mute toggle can intentionally desync until the next mute-key press. Serialised
-with flock against overlapping event calls.
+Invoked by handle-mute-events.sh only when the mic source mute state actually
+changes (keyboard mute/unmute events). There is no polling or startup sync, and
+unrelated source changes do not resync, so clicking Discord's own tray Mute
+toggle can intentionally desync until the next mute-key press. Serialised with
+flock against overlapping event calls.
 """
 
 import fcntl

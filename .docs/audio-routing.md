@@ -54,11 +54,12 @@ the keyboard's own top-row mic key works this way (macOS still maps F13 to Hyper
 
 **Discord tray sync**: Discord has its own tray "Mute" toggle, visible only through its
 StatusNotifierItem dbusmenu. `handle-mute-events.sh` invokes `discord-mute-sync.py` only
-when the global `mic` mute changes (i.e. the Go60 mute/unmute hotkeys change the mic
-source mute). There is deliberately no startup or polling sync: clicking Discord's own
-Mute toggle lets Discord intentionally desync from the mic state until the next mute-key
-press. The script reads Discord's "Mute" toggle-state and clicks it only when it
-disagrees with `mic` mute; Discord's Deafen flag is never touched.
+when the `mic` source mute actually changes (the Go60 mute/unmute hotkeys change it).
+There is deliberately no startup sync, no polling, and unrelated source changes do not
+resync: clicking Discord's own Mute toggle lets Discord intentionally desync from the
+mic state until the next mute-key press. The script reads Discord's "Mute" toggle-state
+and clicks it only when it disagrees with `mic` mute; Discord's Deafen flag is never
+touched.
 
 ## Scarlett hardware mixer
 
