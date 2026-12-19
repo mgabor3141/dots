@@ -126,7 +126,8 @@ pactl set-default-sink system-audio
 # ...and check it stuck: the persisted default in
 # ~/.local/state/wireplumber/default-nodes overrides 51-audio-routing.conf, so a
 # drifted default survives reboots. audio-default-guard.service (niri.service.wants)
-# reasserts system-audio/mic at every session start.
+# reasserts system-audio/mic and restores the mic source to 100% if its persisted
+# volume is 0% (0% makes the mic loopback digital silence even while unmuted).
 pactl get-default-sink
 
 # Silent system-audio track in a gpu-screen-recorder clip: the sink is IDLE and

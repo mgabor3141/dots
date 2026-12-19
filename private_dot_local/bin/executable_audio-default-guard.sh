@@ -30,3 +30,14 @@ if [ "$cur_source" != "$want_source" ]; then
     echo "default source was '$cur_source', restoring '$want_source'"
     pactl set-default-source "$want_source"
 fi
+
+# WirePlumber stream-restore can leave the mic loopback source at 0% volume
+# (seen as channelVolumes ~0.000023). That makes the mic path digital silence
+# even while unmuted, so gsr's Mic track and Discord capture get nothing.
+# Only intervene at exactly 0%; a deliberately chosen lower volume is kept.
+cur_mic_pct=$(pactl get-source-volume mic 2>/dev/null \
+    | sed -n 's/.*front-left: [0-9]* *\/ *\([0-9]*\)%.*/\1/p' | head -1)
+if [ -n "$cur_mic_pct" ] && [ "$cur_mic_pct" -eq 0 ]; then
+    echo "mic source volume was 0%, restoring 100%"
+    pactl set-source-volume mic 1.0
+fi
