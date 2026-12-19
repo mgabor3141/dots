@@ -13,6 +13,7 @@ polkit_agent = false
 clipboard_enabled = true
 clipboard_history_max_entries = 100
 clipboard_auto_paste = "auto"     # v4 appLauncher.autoPasteClipboard = true
+clipboard_image_action_command = "satty -f -"  # v4 appLauncher.screenshotAnnotationTool; v5 image-entry edit button
 avatar_path = "~/.face"           # v4 general.avatarImage
 show_location = true
 
