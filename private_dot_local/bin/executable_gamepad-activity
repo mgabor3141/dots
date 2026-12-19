@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Marks gamepad activity so the idle chain does not blank the screen mid-game.
+# Rationale: niri's idle-notify counts seat input only (keys, pointer, touch, tablet, switch).
+# A gamepad is evdev/js handled by the app, so the compositor never sees it and swayidle times out.
+#
+# Blocking reads on the pad's event nodes: no polling, no busy loop, no CPU while the pad is still.
+set -uo pipefail
+
+runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+marker=$runtime/gamepad-activity
+throttle=$runtime/gamepad-wake-throttle
+
+gamepad_devices() {
+  local dev name lower
+  for dev in /dev/input/event*; do
+    [[ -r $dev ]] || continue
+    name=$(cat "/sys/class/input/${dev##*/}/device/name" 2>/dev/null) || name=
+    lower=${name,,}
+    case $lower in
+      *controller*|*gamepad*|*joystick*|*dualsense*|*dualshock*|*xbox*|*8bitdo*|*pro*controller*) printf '%s\n' "$dev" ;;
+    esac
+  done
+}
+
+watch() {
+  local dev=$1 now last
+  while dd if="$dev" of=/dev/null bs=24 count=1 status=none 2>/dev/null; do
+    : > "$marker"
+    now=$(date +%s); last=$(cat "$throttle" 2>/dev/null || echo 0)
+    if (( now - last >= 2 )); then
+      printf '%s\n' "$now" > "$throttle"
+      niri msg action power-on-monitors >/dev/null 2>&1 || true
+    fi
+  done
+}
+
+: > "$marker"
+declare -A watcher_pid=()
+while :; do
+  while read -r dev; do
+    pid=${watcher_pid[$dev]:-}
+    if [[ -n $pid ]] && kill -0 "$pid" 2>/dev/null; then continue; fi
+    watch "$dev" &
+    watcher_pid[$dev]=$!
+  done < <(gamepad_devices)
+  # Forget watchers that exited (device unplugged): if the pad comes back on the
+  # same event node, the next pass starts a fresh reader instead of skipping it.
+  for dev in "${!watcher_pid[@]}"; do
+    kill -0 "${watcher_pid[$dev]}" 2>/dev/null || unset "watcher_pid[$dev]"
+  done
+  sleep 60
+done

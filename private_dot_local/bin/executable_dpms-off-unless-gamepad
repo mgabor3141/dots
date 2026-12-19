@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# swayidle's idle action: blank the screen and mark the logind session idle,
+# but not while a gamepad is in use.
+#
+# Gamepad input never reaches the compositor (niri's idle-notify counts seat
+# input only), so gamepad-activity.service refreshes a marker file instead.
+# While that marker is younger than GAMEPAD_IDLE_GRACE_SECONDS the screen stays
+# on. One background loop per idle period waits for the marker to age, blanks
+# the screen, and blanks again if a gamepad press woke it up; seat activity
+# ends the loop through the --resume hook.
+#
+# Modes (from swayidle-screen.service):
+#   (none)     900 s idle timeout: start the loop for this idle period
+#   --notify   870 s warning: notify only when the blank is actually coming
+#   --resume   idle ended (seat input): stop the loop, clear idle hint, wake screen
+#   --loop     internal: the per-idle-period loop itself
+set -uo pipefail
+
+runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+marker=$runtime/gamepad-activity
+grace=${GAMEPAD_IDLE_GRACE_SECONDS:-180}
+lock=$runtime/gamepad-idle.lock
+pidfile=$runtime/gamepad-idle.pid
+session=${XDG_SESSION_ID:-}
+
+set_idle_hint() {
+  [[ -n $session ]] || return 0
+  busctl --system call org.freedesktop.login1 \
+    "/org/freedesktop/login1/session/_$session" \
+    org.freedesktop.login1.Session SetIdleHint b "$1" >/dev/null 2>&1 || true
+}
+
+marker_age() {
+  if [[ -e $marker ]]; then
+    echo $(( $(date +%s) - $(stat -c %Y -- "$marker") ))
+  else
+    echo "$grace"
+  fi
+}
+
+stop_loop() {
+  local pid cmd
+  [[ -r $pidfile ]] || return 0
+  pid=$(cat "$pidfile" 2>/dev/null) || return 0
+  cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || cmd=
+  if [[ $cmd == *dpms-off-unless-gamepad* ]]; then
+    kill "$pid" 2>/dev/null || true
+  fi
+  rm -f "$pidfile"
+}
+
+case ${1:-} in
+  --resume)
+    stop_loop
+    set_idle_hint false
+    niri msg action power-on-monitors
+    exit 0
+    ;;
+  --notify)
+    (( $(marker_age) < grace )) && exit 0
+    notify-send --urgency=low --expire-time=10000 "Screen powering off soon..."
+    exit 0
+    ;;
+  --loop)
+    echo $$ > "$pidfile"
+    trap 'rm -f "$pidfile"' EXIT
+    while :; do
+      age=$(marker_age)
+      if (( age >= grace )); then
+        niri msg action power-off-monitors
+        set_idle_hint true
+        sleep "$grace" 9>&-
+      else
+        sleep $(( grace - age + 1 )) 9>&-
+      fi
+    done
+    ;;
+esac
+
+# Idle timeout: one loop per idle period. The lock lives on an inherited fd so
+# it stays held while the detached loop runs; a second timeout just exits.
+exec 9>"$lock"
+flock -n 9 || exit 0
+"$0" --loop </dev/null >/dev/null 2>&1 &
+exit 0
