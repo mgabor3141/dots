@@ -13,6 +13,7 @@ gst-plugin-gtk
 imagemagick
 inotify-tools
 intel-media-driver
+jasper
 jdk-openjdk
 kde-cli-tools
 kdegraphics-thumbnailers
@@ -22,6 +23,7 @@ kio-admin
 kompare
 konsole
 lib32-jack2
+lib32-libpulse
 lib32-speexdsp
 liboggz
 libva-intel-driver

@@ -33,7 +33,6 @@ cantarell-fonts
 capitaine-cursors
 chezmoi
 chromium
-claude-code
 cloc
 coolercontrol
 cpupower
@@ -56,11 +55,14 @@ freecad
 fsarchiver
 geekbench
 git-lfs
+github-cli
 glances
 gpu-screen-recorder-ui
 grim
+gst-plugin-gtk4
 haveged
 hdparm
+helium-browser-bin
 hwdetect
 hwinfo
 impression
@@ -119,6 +121,7 @@ qt5ct
 qt6ct
 rebuild-detector
 reflector
+rustdesk
 satty
 sddm
 sg3_utils
@@ -133,6 +136,7 @@ swayidle
 sysbench
 systemd-boot-manager
 tailscale
+tigervnc
 ttf-fira-code
 ttf-fira-sans
 ttf-hack
@@ -151,7 +155,6 @@ websocat
 wev
 wf-recorder
 xl2tpd
-xorg-xinit
 xorg-xinput
 xorg-xkill
 xwayland-satellite
