@@ -1,0 +1,16 @@
+[Unit]
+Description=Gamepad activity marker for idle handling
+Documentation=file://%h/.local/bin/gamepad-activity
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/gamepad-activity
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=niri.service
