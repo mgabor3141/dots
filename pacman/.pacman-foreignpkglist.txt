@@ -2,4 +2,6 @@ blackwidow-macro-git
 customizepkg-git
 handy-bin
 it87-dkms-git
+netbird-bin
+netbird-ui-bin
 wl-screenrec-git

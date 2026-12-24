@@ -10,3 +10,5 @@ sudo usermod -aG docker $USER
 sudo systemctl enable --now nix-daemon
 
 sudo systemctl enable --now tailscaled.service
+
+sudo systemctl enable --now netbird@main.service
