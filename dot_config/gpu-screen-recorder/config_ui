@@ -51,7 +51,10 @@
     "show_tray_icon": true,
     "software_encoding_warning_shown": false,
     "tint_color": "intel",
-    "wayland_warning_shown": true
+    "ui_mode": "overlay",
+    "wayland_warning_shown": true,
+    "windowed_pages_height": 0,
+    "windowed_pages_width": 0
   },
   "record": {
     "container": "mp4",
@@ -107,6 +110,7 @@
     },
     "save_directory": "\/home\/mg\/Videos",
     "save_video_in_game_folder": false,
+    "save_video_to_clipboard": false,
     "start_stop_hotkey": {
       "key": 116,
       "modifiers": 1
@@ -199,10 +203,12 @@
       "modifiers": 0
     },
     "save_video_in_game_folder": false,
+    "save_video_to_clipboard": false,
     "start_stop_hotkey": {
       "key": 0,
       "modifiers": 0
     },
+    "suspend_replay_while_recording": true,
     "time": 180,
     "turn_on_replay_automatically_mode": "turn_on_at_system_startup"
   },
@@ -310,10 +316,30 @@
   },
   "video_editor": {
     "device": "auto",
+    "encoding": {
+      "audio_codec": "source",
+      "container": "source",
+      "enabled": false,
+      "file_size": {
+        "enabled": false,
+        "target_mib": 10
+      },
+      "remove_audio": false,
+      "resolution": {
+        "enabled": false,
+        "height": 720,
+        "width": 1280
+      },
+      "tonemap": false,
+      "video_codec": "source",
+      "yuv420": false
+    },
     "gpu": "",
     "only_play_sections": false,
     "precise_cutting": true,
+    "recorded_videos_sort_order": "date_recorded",
     "recorded_videos_tab": "all",
+    "render_sections_separately": false,
     "save_directory": "\/home\/mg\/Videos",
     "save_in_same_directory_as_video": true,
     "volume": 100
