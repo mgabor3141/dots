@@ -23,11 +23,21 @@ lock=$runtime/gamepad-idle.lock
 pidfile=$runtime/gamepad-idle.pid
 session=${XDG_SESSION_ID:-}
 
+session_object() {
+  busctl --system call org.freedesktop.login1 /org/freedesktop/login1 \
+    org.freedesktop.login1.Manager GetSession s "$session" 2>/dev/null \
+    | awk '{print $2}' | tr -d '"'
+}
+
 set_idle_hint() {
+  local obj
   [[ -n $session ]] || return 0
-  busctl --system call org.freedesktop.login1 \
-    "/org/freedesktop/login1/session/_$session" \
-    org.freedesktop.login1.Session SetIdleHint b "$1" >/dev/null 2>&1 || true
+  obj=$(session_object)
+  if [[ -n $obj ]] && busctl --system call org.freedesktop.login1 "$obj" \
+    org.freedesktop.login1.Session SetIdleHint b "$1" >/dev/null 2>&1; then
+    return 0
+  fi
+  logger -t dpms-off-unless-gamepad "SetIdleHint $1 failed for session $session" 2>/dev/null || true
 }
 
 marker_age() {
